@@ -4,10 +4,10 @@ import { useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { useGeneration } from "@/hooks/useGeneration";
-import type { SketchCanvasHandle } from "@/components/canvas/SketchCanvas";
+import type { SketchCanvasHandle } from "@/components/ink-canvas/InkCanvasAdapter";
 
 const SketchCanvas = dynamic(
-  () => import("@/components/canvas/SketchCanvas"),
+  () => import("@/components/ink-canvas/InkCanvasAdapter"),
   { ssr: false, loading: () => <CanvasPlaceholder /> }
 );
 
