@@ -37,3 +37,17 @@ Añadir una pequeña funcionalidad de botón `Descargar Diseño`.
 2. Con una pequeña función en JavaScript (creando un enlace Blob o simplemente forzando la descarga local) permitiremos bajar instantáneamente el archivo renderizado (`.jpg` / `.png`) a la carpeta de descargas del usuario.
 
 ¡Estas son sugerencias clave para dar un salto en profesionalismo en nuestra app!
+
+---
+
+## 3. Sustitución de Excalidraw por Ink AI Playground (Requisito de la Hackathon)
+
+### 🤔 El problema actual:
+Originalmente, construimos el proyecto usando la librería genérica `Excalidraw` para el módulo del lienzo o "canvas" de prototipado. Sin embargo, para cumplir 100% con los requerimientos de la maratón de código en curso, es obligatorio emplear la tecnología fundacional de `ink-ai-hack-playground`.
+
+### ✅ La solución arquitectónica:
+Dado que este proyecto Ink AI no es un simple paquete instalable en npm, sino una aplicación de prototipado (construida en Vite) en sí misma, hemos diseñado un "trasplante de motor":
+1. Clonamos y copiamos los archivos nativos de interacción y reconocimiento de forma (`canvas/`, `recognition/`, `hooks/`, etc.) hacia nuestra propia subcarpeta aislada (`src/components/ink-canvas/`).
+2. Desconectamos Excalidraw retirando sus librerías de `package.json`.
+3. Interceptamos el lienzo del Ink AI (mediante un API imperativo `exportToBase64`) para que, al tocar nuestro botón "Generar", la firma del dibujo sea enviada fluidamente hacia nuestra IA de moda (Replicate).
+De este modo, se garantiza cumplir estrictamente las reglas de la Hackathon manteniendo (e incluso superando) la experiencia interactiva que la app ya poseía.
