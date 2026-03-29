@@ -1,6 +1,7 @@
 "use client";
 
 import { GeneratedResult } from "@/stores/design-store";
+import { Download, Trash2 } from "lucide-react";
 
 interface ResultCardProps {
   result: GeneratedResult;
@@ -14,7 +15,7 @@ export function ResultCard({ result, onRemove }: ResultCardProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `clothive-${result.id}.png`;
+    a.download = `clothive-${result.id}.jpg`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -36,15 +37,17 @@ export function ResultCard({ result, onRemove }: ResultCardProps) {
         <div className="flex gap-2">
           <button
             onClick={handleDownload}
-            className="text-xs px-2 py-1 sketchy-border-light hover:bg-secondary transition-colors flex-1"
+            className="flex items-center justify-center gap-1.5 text-xs px-2 py-1.5 sketchy-border-light hover:bg-secondary transition-colors flex-1"
           >
-            Download
+            <Download className="w-3.5 h-3.5" />
+            JPG
           </button>
           <button
             onClick={() => onRemove(result.id)}
-            className="text-xs px-2 py-1 sketchy-border-light hover:bg-destructive/10 transition-colors text-destructive"
+            className="flex items-center justify-center text-xs px-2 py-1.5 sketchy-border-light hover:bg-destructive/10 transition-colors text-destructive"
+            aria-label="Remove"
           >
-            Remove
+            <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
