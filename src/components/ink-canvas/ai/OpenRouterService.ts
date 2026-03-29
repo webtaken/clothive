@@ -11,7 +11,7 @@ let openRouterInstance: OpenRouter | null = null;
 
 function getOpenRouter(): OpenRouter {
   if (!openRouterInstance) {
-    const apiKey = import.meta.env.INK_OPENROUTER_API_KEY;
+    const apiKey = process.env.NEXT_PUBLIC_INK_OPENROUTER_API_KEY;
     if (!apiKey) {
       throw new Error(
         'INK_OPENROUTER_API_KEY is not set. ' +
@@ -21,8 +21,9 @@ function getOpenRouter(): OpenRouter {
 
     openRouterInstance = new OpenRouter({
       apiKey,
-      httpReferer: import.meta.env.INK_OPENROUTER_SITE_URL || window.location.origin,
-      xTitle: import.meta.env.INK_OPENROUTER_SITE_NAME || 'Ink Playground',
+      httpReferer: process.env.NEXT_PUBLIC_INK_OPENROUTER_SITE_URL || window.location.origin,
+      // xTitle is not defined in the SDK options type for this version
+      // xTitle: process.env.NEXT_PUBLIC_INK_OPENROUTER_SITE_NAME || 'Ink Playground',
     });
   }
   return openRouterInstance;
@@ -105,5 +106,5 @@ export async function chatCompletionJSON<T = unknown>(
  * Check whether the OpenRouter API key is configured.
  */
 export function isOpenRouterConfigured(): boolean {
-  return !!import.meta.env.INK_OPENROUTER_API_KEY;
+  return !!process.env.NEXT_PUBLIC_INK_OPENROUTER_API_KEY;
 }

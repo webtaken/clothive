@@ -137,7 +137,7 @@ let instance: FalAiServiceInterface | null = null;
 
 export function getFalAiService(): FalAiServiceInterface {
   if (!instance) {
-    const apiKey = import.meta.env.INK_FAL_AI_API_KEY as string | undefined;
+    const apiKey = process.env.NEXT_PUBLIC_INK_FAL_AI_API_KEY as string | undefined;
     if (apiKey) {
       instance = new FalAiService(apiKey);
     } else {

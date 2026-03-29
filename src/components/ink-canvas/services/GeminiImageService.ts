@@ -147,7 +147,7 @@ let instance: GeminiImageServiceInterface | null = null;
 
 export function getGeminiImageService(): GeminiImageServiceInterface {
   if (!instance) {
-    const apiKey = import.meta.env.INK_GEMINI_API_KEY as string | undefined;
+    const apiKey = process.env.NEXT_PUBLIC_INK_GEMINI_API_KEY as string | undefined;
     if (apiKey) {
       instance = new GeminiImageService(apiKey);
     } else {

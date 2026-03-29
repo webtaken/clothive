@@ -99,10 +99,10 @@ export class RecognitionService {
     // In production, use the direct API URL from environment variable
     if (baseUrl) {
       this.baseUrl = baseUrl;
-    } else if (import.meta.env.DEV) {
+    } else if (process.env.NODE_ENV === 'development') {
       this.baseUrl = '/api/recognition';
     } else {
-      this.baseUrl = import.meta.env.INK_RECOGNITION_API_URL || 'http://localhost:8080';
+      this.baseUrl = process.env.NEXT_PUBLIC_INK_RECOGNITION_API_URL || 'http://localhost:8080';
     }
   }
 

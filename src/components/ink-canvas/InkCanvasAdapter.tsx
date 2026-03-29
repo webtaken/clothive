@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+"use client";
+import React, { useState, useCallback, useEffect, useRef, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { InkCanvas } from './canvas/InkCanvas';
 import type { Tool } from './canvas/InkCanvas';
 import type { Viewport } from './canvas/ViewportManager';
@@ -81,7 +82,11 @@ function loadSavedViewport(): Viewport | undefined {
   return undefined;
 }
 
-function App() {
+export interface SketchCanvasHandle {
+  exportToBase64: () => Promise<string | null>;
+}
+
+const App = forwardRef<SketchCanvasHandle>((_props, ref) => {
   const {
     current: currentNote,
     set: setCurrentNote,
@@ -99,6 +104,21 @@ function App() {
   useNonogramGeneration(currentNote, setCurrentNote);
   useJigsawGeneration(currentNote, setCurrentNote);
   useColorConnectGeneration(currentNote, setCurrentNote);
+
+  useImperativeHandle(ref, () => ({
+    exportToBase64: async () => {
+      // Find the inner canvas element that contains the drawings
+      // Note: we can find the canvas dynamically because InkCanvas renders it
+      const canvas = document.querySelector('.main-canvas-element') as HTMLCanvasElement;
+      if (!canvas) {
+        // Fallback search
+        const anyCanvas = document.querySelector('canvas');
+        if (anyCanvas) return anyCanvas.toDataURL('image/png');
+        return null;
+      }
+      return canvas.toDataURL('image/png');
+    }
+  }));
 
   // Ref to always access the latest note state from async callbacks (avoids stale closures)
   const currentNoteRef = useRef(currentNote);
@@ -1253,6 +1273,6 @@ function App() {
       </footer>
     </div>
   );
-}
+});
 
 export default App;
